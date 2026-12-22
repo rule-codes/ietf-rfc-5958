@@ -1,6 +1,6 @@
 # ietf-rfc-5958
 
-Use this package when you need an asymmetric private key with its algorithm, as RFC 5958 defines it: OneAsymmetricKey, the PrivateKeyInfo of PKCS #8 and the PEM label PRIVATE KEY, in version 1 and version 2.
+Use this package when you need an asymmetric private key with its algorithm, as RFC 5958 defines it: OneAsymmetricKey, the PrivateKeyInfo of PKCS #8 and its PEM label.
 
 Class: standard.
 
