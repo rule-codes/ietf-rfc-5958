@@ -1,7 +1,7 @@
 import ISO_8824
 
 extension IETF.RFC.`5958`.OneAsymmetricKey {
-    @frozen public enum Version: Hashable, Sendable, CaseIterable {
+    @frozen public enum Version: Hashable, CaseIterable {
         case v1
         case v2
     }

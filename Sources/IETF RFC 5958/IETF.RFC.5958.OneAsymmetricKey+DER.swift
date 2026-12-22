@@ -42,7 +42,7 @@ extension IETF.RFC.`5958`.OneAsymmetricKey: ISO.`8825`.DER.ImplicitlyTaggable {
         try coder.appendConstructedNode(identifier: identifier) { (coder: inout ISO.`8825`.DER.Serializer) throws(ISO.`8824`.Error) in
             try coder.serialize(self.version.number)
             try coder.serialize(self.privateKeyAlgorithm)
-            try coder.serialize(ISO.`8824`.OctetString(contentBytes: self.privateKey[...]))
+            try coder.serialize(ISO.`8824`.OctetString(contentBytes: ArraySlice(self.privateKey)))
             if let attributes = self.attributes {
                 try coder.serializeSetOf(attributes, identifier: Self.attributesIdentifier)
             }

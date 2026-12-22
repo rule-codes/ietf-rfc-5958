@@ -2,7 +2,7 @@ public import IETF_RFC_5280
 public import ISO_8824
 
 extension IETF.RFC.`5958` {
-    @frozen public struct OneAsymmetricKey: Hashable, Sendable {
+    @frozen public struct OneAsymmetricKey: Hashable {
         public var version: IETF.RFC.`5958`.OneAsymmetricKey.Version
 
         public var privateKeyAlgorithm: IETF.RFC.`5280`.AlgorithmIdentifier
