@@ -1,6 +1,6 @@
 import IETF_RFC_5280
-import ISO_8824
-import ISO_8825
+import ISO_8824_1
+import ISO_8825_1
 import Testing
 
 @testable import IETF_RFC_5958
@@ -23,16 +23,16 @@ func octets(_ hex: String) -> [UInt8] {
     return result
 }
 
-func der<Value: ISO.`8825`.DER.Serializable>(_ value: Value) throws(Value.Failure) -> [UInt8] {
-    var serializer = ISO.`8825`.DER.Serializer()
+func der<Value: ISO.`8825`.`1`.DER.Serializable>(_ value: Value) throws(Value.Failure) -> [UInt8] {
+    var serializer = ISO.`8825`.`1`.DER.Serializer()
     try serializer.serialize(value)
     return serializer.serializedBytes
 }
 
-let ecPublicKey: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 2, 1]
-let secp256r1: ISO.`8824`.ObjectIdentifier = [1, 2, 840, 10_045, 3, 1, 7]
-let secp384r1: ISO.`8824`.ObjectIdentifier = [1, 3, 132, 0, 34]
-let ed25519: ISO.`8824`.ObjectIdentifier = [1, 3, 101, 112]
+let ecPublicKey: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 2, 1]
+let secp256r1: ISO.`8824`.`1`.ObjectIdentifier = [1, 2, 840, 10_045, 3, 1, 7]
+let secp384r1: ISO.`8824`.`1`.ObjectIdentifier = [1, 3, 132, 0, 34]
+let ed25519: ISO.`8824`.`1`.ObjectIdentifier = [1, 3, 101, 112]
 
 let p256ECPrivateKey = octets(
     "306b0201010420c9668d91e9bf6f86bb9555650a363027773a4529cb35a66202a3c4ca6ce2f2fe"
@@ -64,7 +64,7 @@ extension `IETF.RFC.5958 Tests`.`OneAsymmetricKey` {
         let key = try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: p256)
         #expect(key.version == .v1)
         #expect(key.privateKeyAlgorithm.algorithm == ecPublicKey)
-        #expect(try key.privateKeyAlgorithm.parameters == ISO.`8825`.`Any`(erasing: secp256r1))
+        #expect(try key.privateKeyAlgorithm.parameters == ISO.`8825`.`1`.`Any`(erasing: secp256r1))
         #expect(key.privateKey == p256ECPrivateKey)
         #expect(key.attributes == nil)
         #expect(key.publicKey == nil)
@@ -74,7 +74,7 @@ extension `IETF.RFC.5958 Tests`.`OneAsymmetricKey` {
     @Test
     func `An OpenSSL P-384 key reads with its curve`() throws {
         let key = try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: p384)
-        #expect(try key.privateKeyAlgorithm.parameters == ISO.`8825`.`Any`(erasing: secp384r1))
+        #expect(try key.privateKeyAlgorithm.parameters == ISO.`8825`.`1`.`Any`(erasing: secp384r1))
         #expect(key.privateKey == p384ECPrivateKey)
         #expect(try der(key) == p384)
     }
@@ -113,20 +113,20 @@ extension `IETF.RFC.5958 Tests`.`OneAsymmetricKey` {
     func `A version 1 key with a public key is refused`() throws {
         var encoded = ed25519V2
         encoded[4] = 0x00
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: encoded) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: encoded) }
         let key = IETF.RFC.`5958`.OneAsymmetricKey(
             privateKeyAlgorithm: IETF.RFC.`5280`.AlgorithmIdentifier(algorithm: ed25519),
             privateKey: [0x04, 0x00],
-            publicKey: try ISO.`8824`.BitString(bytes: [0x01][...])
+            publicKey: try ISO.`8824`.`1`.BitString(bytes: [0x01][...])
         )
-        #expect(throws: ISO.`8824`.Error.self) { try der(key) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try der(key) }
     }
 
     @Test
     func `Version 3 is refused`() {
         var encoded = ed25519V1
         encoded[4] = 0x02
-        #expect(throws: ISO.`8824`.Error.self) { try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: encoded) }
+        #expect(throws: ISO.`8824`.`1`.Error.self) { try IETF.RFC.`5958`.OneAsymmetricKey(derEncoded: encoded) }
     }
 }
 

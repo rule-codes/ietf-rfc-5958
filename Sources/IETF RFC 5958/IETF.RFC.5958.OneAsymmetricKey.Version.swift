@@ -1,4 +1,4 @@
-import ISO_8824
+import ISO_8824_1
 
 extension IETF.RFC.`5958`.OneAsymmetricKey {
     @frozen public enum Version: Hashable, CaseIterable {
@@ -15,9 +15,9 @@ extension IETF.RFC.`5958`.OneAsymmetricKey.Version {
         }
     }
 
-    init(_ number: Int) throws(ISO.`8824`.Error) {
+    init(_ number: Int) throws(ISO.`8824`.`1`.Error) {
         guard let version = Self.allCases.first(where: { $0.number == number }) else {
-            throw ISO.`8824`.Error.invalidASN1Object(reason: "OneAsymmetricKey has version 0 (v1) or 1 (v2), not \(number)")
+            throw ISO.`8824`.`1`.Error.invalidASN1Object(reason: "OneAsymmetricKey has version 0 (v1) or 1 (v2), not \(number)")
         }
         self = version
     }
